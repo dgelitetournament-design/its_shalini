@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Shalini 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* Base Typography & Smooth Rendering */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #160914;
+      color: #fff;
+      user-select: none;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Scene 1 Background Gradient */
+    #scene1 {
+      background: radial-gradient(circle at 20% 20%, #3d122d 0%, #1d0a1a 48%, #0e0510 100%);
+    }
+
+    /* Scene 2 Twilight Rose-Gold Background */
+    #scene2 {
+      background: radial-gradient(circle at 50% 18%, #361328 0%, #1a0918 52%, #0a040c 100%);
+    }
+
+    /* Frosted Romantic Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 245, 248, 0.11), rgba(255, 228, 238, 0.04));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 210, 225, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Golden Celebration Glow */
+    .golden-glow {
+      border-color: rgba(252, 211, 77, 0.65) !important;
+      box-shadow: 0 0 45px rgba(251, 191, 36, 0.32), 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* Music Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to top, #f43f5e, #fcd34d);
+      border-radius: 9999px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+      transform-origin: bottom;
+    }
+    .eq-bar:nth-child(2) {
+      animation-delay: 0.25s;
+      animation-duration: 0.7s;
+    }
+    .eq-bar:nth-child(3) {
+      animation-delay: 0.45s;
+      animation-duration: 1.05s;
+    }
+    .paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.35);
+    }
+
+    @keyframes eqBounce {
+      0%   { transform: scaleY(0.28); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Heartbeat Pulse */
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.1); }
+    }
+    .animate-beat {
+      animation: gentleBeat 2.2s ease-in-out infinite;
+    }
+
+    /* Staggered Confession Reveal */
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Jumping No Button Smooth Movement */
+    #noBtn {
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+    }
+
+    /* Endgame / Spider-Man Dust Shake & Disintegration */
+    @keyframes snapShake {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      20%  { transform: translate(-2px, 1px) rotate(-0.4deg); }
+      40%  { transform: translate(2px, -1px) rotate(0.4deg); }
+      60%  { transform: translate(-2px, -1px) rotate(-0.3deg); }
+      80%  { transform: translate(2px, 1px) rotate(0.3deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes dustErode {
+      0% {
+        opacity: 1;
+        filter: blur(0px) saturate(1);
+        transform: translate(0, 0) scale(1);
+        clip-path: inset(0 0 0 0);
+      }
+      25% {
+        opacity: 0.9;
+        filter: blur(0.6px) saturate(0.7);
+        transform: translate(4px, -3px) scale(0.99);
+        clip-path: inset(0 18% 0 0);
+      }
+      60% {
+        opacity: 0.5;
+        filter: blur(2.5px) saturate(0.3);
+        transform: translate(14px, -10px) scale(0.96);
+        clip-path: inset(0 58% 0 0);
+      }
+      100% {
+        opacity: 0;
+        filter: blur(7px) saturate(0);
+        transform: translate(28px, -22px) scale(0.92);
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+
+    .card-snapping {
+      animation: snapShake 0.45s ease-in-out, dustErode 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar inside Scene 2 Card for smaller phones */
+    .soft-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(251, 207, 232, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative w-full h-full overflow-hidden">
+
+  <!-- =====================================================================
+       FLOATING MUSIC BAR (Visible on both Scene 1 & Scene 2)
+       ===================================================================== -->
+  <div id="musicBar"
+    class="fixed top-3 sm:top-5 right-3 sm:right-5 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-amber-200/25 text-white shadow-lg">
+    <div id="eqVisualizer" class="paused flex items-end gap-0.5 h-3.5 w-3.5">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <span id="trackLabel" class="text-[11px] sm:text-xs font-medium text-amber-100 max-w-[140px] sm:max-w-[180px] truncate">
+      🎵 Banjara Main Tera
+    </span>
+    <button id="playPauseBtn" title="Play / Pause Music"
+      class="w-7 h-7 rounded-full bg-amber-500/25 hover:bg-amber-500/45 border border-amber-300/35 flex items-center justify-center text-xs transition active:scale-90 cursor-pointer">
+      ▶
+    </button>
+  </div>
+
+  <!-- Hidden HTML5 Audio element for direct GitHub song playback -->
+  <audio id="customAudio" preload="auto" crossorigin="anonymous"></audio>
+
+  <!-- =====================================================================
+       SCENE 1: SHALINI PROPOSAL CARD + JUMPING NO BUTTON
+       ===================================================================== -->
+  <section id="scene1"
+    class="fixed inset-0 z-20 flex items-center justify-center p-4 transition-opacity duration-700">
+    <!-- Background Bokeh Canvas -->
+    <canvas id="bokehCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Main Proposal Card -->
+    <div id="proposalCard"
+      class="glass-card relative z-10 w-full max-w-md rounded-3xl p-7 sm:p-10 text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-500/20 border border-rose-300/30 mb-5 shadow-lg animate-beat">
+        <span class="text-3xl" role="img" aria-label="love letter">💌</span>
+      </div>
+
+      <h1 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-rose-100 tracking-wide mb-3">
+        Hey Shalini,
+      </h1>
+
+      <p class="text-rose-100/80 text-sm sm:text-base leading-relaxed mb-8">
+        There is something I have been holding inside my heart for a long time. Will you give me a moment?
+      </p>
+
+      <div id="btnRow" class="flex items-center justify-center gap-4 flex-wrap min-h-[56px]">
+        <button id="yesBtn"
+          class="px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white font-semibold text-base shadow-[0_10px_25px_rgba(244,63,94,0.45)] hover:shadow-[0_14px_32px_rgba(244,63,94,0.65)] transition-transform duration-200 active:scale-95 cursor-pointer">
+          Yes! 💖
+        </button>
+
+        <button id="noBtn"
+          class="px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 border border-white/20 font-medium text-base backdrop-blur-md cursor-pointer">
+          No
+        </button>
+      </div>
+
+      <p id="noHint" class="mt-5 text-xs text-rose-200/65 min-h-[18px] transition-opacity duration-300"></p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 2: EMOTIONAL CONFESSION + SECRETS + ENDGAME DUST FINALE
+       ===================================================================== -->
+  <section id="scene2"
+    class="fixed inset-0 z-10 opacity-0 pointer-events-none transition-opacity duration-700 flex items-center justify-center p-3 sm:p-6">
+    <!-- Ambient Stardust, Rose Petals, Tap Sparkles & Endgame Dust Canvas -->
+    <canvas id="ambientCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Top-Left Back Button -->
+    <button id="backBtn"
+      class="fixed top-3 sm:top-5 left-3 sm:left-5 z-50 px-3.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-rose-200/25 text-rose-100 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">
+      ← Back
+    </button>
+
+    <!-- Confession Card Wrapper -->
+    <div id="confessionWrapper" class="relative z-20 w-full max-w-xl max-h-[86vh] flex items-center justify-center">
+      <!-- Main Confession Card -->
+      <div id="confessionCard"
+        class="glass-card soft-scroll w-full max-h-[84vh] overflow-y-auto rounded-3xl p-6 sm:p-9 text-center transition-all duration-700">
+
+        <!-- 730+ Days Counter Badge -->
+        <div id="daysBadge"
+          class="reveal-line inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-medium mb-5">
+          <span>✨</span>
+          <span><strong id="daysCounter" class="text-amber-300 font-bold">0</strong>+ Days of Quietly Loving You</span>
+        </div>
+
+        <!-- Recipient Heading -->
+        <h2 id="confessionTitle"
+          class="reveal-line font-serif-romantic text-2xl sm:text-3xl font-bold text-rose-100 mb-5">
+          Dear Shalini,
+        </h2>
+
+        <!-- Heartfelt Confession Lines -->
+        <div class="space-y-3 sm:space-y-3.5 mb-6 px-1">
+          <p id="line1" class="reveal-line font-serif-romantic italic text-lg sm:text-2xl text-rose-50 leading-snug">
+            “I loved you since 2 years,
+          </p>
+          <p id="line2" class="reveal-line font-serif-romantic italic text-lg sm:text-2xl text-rose-100/90 leading-snug">
+            and I don’t have the courage...
+          </p>
+          <p id="line3" class="reveal-line font-serif-romantic italic text-lg sm:text-2xl text-rose-100/95 leading-snug">
+            but I am trying to propose every day,
+          </p>
+          <p id="line4" class="reveal-line font-serif-romantic italic text-xl sm:text-2xl text-amber-200 font-semibold leading-snug">
+            but now I am telling you that I love you.”
+          </p>
+        </div>
+
+        <!-- Little Things I Never Said Out Loud (4 Unsaid Secrets) -->
+        <div id="secretsBox"
+          class="reveal-line rounded-2xl bg-black/25 border border-rose-200/15 p-4 sm:p-5 mb-6 text-left">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] sm:text-xs uppercase tracking-widest text-amber-200/80 font-semibold">
+              Little Things I Never Said Out Loud
+            </span>
+            <span id="secretIndexLabel" class="text-[11px] text-rose-200/60 font-medium">1 / 4</span>
+          </div>
+          <p id="secretText" class="text-rose-100/90 text-xs sm:text-sm leading-relaxed min-h-[42px] transition-opacity duration-300">
+            I have typed “I love you” a hundred times in our chat... and deleted it out of fear.
+          </p>
+          <button id="nextSecretBtn"
+            class="mt-3 text-xs font-medium text-amber-300 hover:text-amber-200 inline-flex items-center gap-1 transition cursor-pointer">
+            Read another secret →
+          </button>
+        </div>
+
+        <!-- Response Buttons: I Also Love You & Sorry -->
+        <div id="responseArea" class="reveal-line">
+          <div id="choiceButtons" class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <button id="loveYouBtn"
+              class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white font-semibold text-sm sm:text-base shadow-[0_10px_25px_rgba(244,63,94,0.45)] hover:scale-[1.03] active:scale-95 transition cursor-pointer">
+              I Also Love You 💖
+            </button>
+            <button id="sorryBtn"
+              class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-rose-100/90 border border-white/20 font-medium text-sm sm:text-base active:scale-95 transition cursor-pointer">
+              Sorry
+            </button>
+          </div>
+
+          <!-- Celebration Finale Message (shown when she clicks I Also Love You) -->
+          <div id="loveFinaleBox" class="hidden mt-2 py-3 px-4 rounded-2xl bg-amber-400/15 border border-amber-300/40">
+            <p class="font-serif-romantic text-xl sm:text-2xl font-bold text-amber-200 mb-1">
+              Forever Starts Today, Shalini 💍❤️
+            </p>
+            <p class="text-xs sm:text-sm text-rose-100/85">
+              Thank you for making these 2 years of waiting completely worth it.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[11px] text-rose-200/45">
+          Tap anywhere on the screen for magic ✨
+        </p>
+      </div>
+
+      <!-- Post-Dust Reveal (Shown after Endgame Spider-Man disintegration on "Sorry") -->
+      <div id="dareReveal"
+        class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-6 opacity-0 transition-opacity duration-1000">
+        <div class="glass-card rounded-3xl px-8 py-9 max-w-md w-full border border-amber-200/30">
+          <div class="text-4xl mb-3">😎✨</div>
+          <h2 class="font-serif-romantic text-2xl sm:text-3xl font-bold text-amber-200 mb-2">
+            Yes, I completed my dare
+          </h2>
+          <p class="text-rose-100/85 text-sm sm:text-base">
+            Mission accomplished! 😂
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Replay Button -->
+    <button id="replayBtn"
+      class="fixed bottom-4 right-4 z-50 px-4 py-2 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-amber-200/25 text-amber-100 text-xs sm:text-sm font-medium shadow-lg transition active:scale-95 cursor-pointer">
+      Replay 🔁
+    </button>
+  </section>
+
+  <script>
+    /* =========================================================================
+       1. SCENE 1: FLOATING BOKEH + JUMPING "NO" BUTTON + GROWING "YES" BUTTON
+       ========================================================================= */
+    const scene1 = document.getElementById('scene1');
+    const scene2 = document.getElementById('scene2');
+    const bokehCanvas = document.getElementById('bokehCanvas');
+    const bokehCtx = bokehCanvas.getContext('2d');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const btnRow = document.getElementById('btnRow');
+    const noHint = document.getElementById('noHint');
+
+    let scene1Active = true;
+    let bokehParticles = [];
+    let bokehFrameId = null;
+    let noAttempts = 0;
+    let noButtonDetached = false;
+
+    const playfulNoHints = [
+      'Oops, that button seems shy 😉',
+      'Nice try, Shalini! Try clicking Yes 💖',
+      'Nope, not letting you click that easily 😄',
+      'Even the button knows you should say Yes ✨',
+      'Still trying? Just tap Yes! 💌'
+    ];
+
+    // Initialize responsive bokeh canvas for Scene 1
+    function initBokeh() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      bokehCanvas.width = w * dpr;
+      bokehCanvas.height = h * dpr;
+      bokehCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      bokehParticles = [];
+      const count = w < 640 ? 28 : 48;
+      for (let i = 0; i < count; i++) {
+        bokehParticles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 22 + 6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(Math.random() * 0.35 + 0.12),
+          alpha: Math.random() * 0.25 + 0.06,
+          hue: Math.random() > 0.45 ? '251, 113, 133' : '252, 211, 77'
+        });
+      }
+    }
+
+    function animateBokeh() {
+      if (!scene1Active) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      bokehCtx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < bokehParticles.length; i++) {
+        const p = bokehParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -p.r * 2) {
+          p.y = h + p.r * 2;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -p.r * 2) p.x = w + p.r * 2;
+        if (p.x > w + p.r * 2) p.x = -p.r * 2;
+
+        const grad = bokehCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        grad.addColorStop(0, `rgba(${p.hue}, ${p.alpha})`);
+        grad.addColorStop(1, `rgba(${p.hue}, 0)`);
+        bokehCtx.fillStyle = grad;
+        bokehCtx.beginPath();
+        bokehCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bokehCtx.fill();
+      }
+      bokehFrameId = requestAnimationFrame(animateBokeh);
+    }
+
+    // Move "No" button strictly inside visible viewport (never disappears!)
+    function jumpNoButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      noAttempts++;
+
+      // Detach from the blurred card onto document.body so position:fixed is always viewport-relative
+      if (!noButtonDetached) {
+        const rect = noBtn.getBoundingClientRect();
+        document.body.appendChild(noBtn);
+        noBtn.style.position = 'fixed';
+        noBtn.style.zIndex = '60';
+        noBtn.style.left = `${rect.left}px`;
+        noBtn.style.top = `${rect.top}px`;
+        noButtonDetached = true;
+        // Force layout reflow so transition animates smoothly from original spot
+        void noBtn.offsetWidth;
+      }
+
+      const padding = 20;
+      const topSafe = 72; // Avoid colliding with the top-right floating music bar
+      const btnW = noBtn.offsetWidth || 96;
+      const btnH = noBtn.offsetHeight || 48;
+      const maxX = Math.max(padding, window.innerWidth - btnW - padding);
+      const maxY = Math.max(topSafe, window.innerHeight - btnH - padding);
+
+      const yesRect = yesBtn.getBoundingClientRect();
+      let targetX = padding;
+      let targetY = topSafe;
+
+      // Pick a random visible spot that stays away from the Yes button and previous position
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const rx = padding + Math.random() * Math.max(1, maxX - padding);
+        const ry = topSafe + Math.random() * Math.max(1, maxY - topSafe);
+
+        const overlapsYes =
+          rx < yesRect.right + 16 &&
+          rx + btnW > yesRect.left - 16 &&
+          ry < yesRect.bottom + 16 &&
+          ry + btnH > yesRect.top - 16;
+
+        const currentLeft = parseFloat(noBtn.style.left) || 0;
+        const currentTop = parseFloat(noBtn.style.top) || 0;
+        const dist = Math.hypot(rx - currentLeft, ry - currentTop);
+
+        if (!overlapsYes && dist > 70) {
+          targetX = rx;
+          targetY = ry;
+          break;
+        }
+        targetX = rx;
+        targetY = ry;
+      }
+
+      noBtn.style.left = `${Math.round(targetX)}px`;
+      noBtn.style.top = `${Math.round(targetY)}px`;
+
+      // Gently grow the Yes button with each No attempt (capped safely for mobile)
+      const scale = Math.min(1 + noAttempts * 0.08, 1.48);
+      yesBtn.style.transform = `scale(${scale.toFixed(2)})`;
+
+      // Show a playful hint under the buttons
+      noHint.textContent = playfulNoHints[(noAttempts - 1) % playfulNoHints.length];
+    }
+
+    // Keep the detached No button inside the screen if device rotates or resizes
+    function clampNoButtonToViewport() {
+      if (!noButtonDetached || !scene1Active) return;
+      const padding = 20;
+      const topSafe = 72;
+      const btnW = noBtn.offsetWidth || 96;
+      const btnH = noBtn.offsetHeight || 48;
+      const currentLeft = parseFloat(noBtn.style.left) || padding;
+      const currentTop = parseFloat(noBtn.style.top) || topSafe;
+      const clampedX = Math.min(Math.max(padding, currentLeft), Math.max(padding, window.innerWidth - btnW - padding));
+      const clampedY = Math.min(Math.max(topSafe, currentTop), Math.max(topSafe, window.innerHeight - btnH - padding));
+      noBtn.style.left = `${Math.round(clampedX)}px`;
+      noBtn.style.top = `${Math.round(clampedY)}px`;
+    }
+
+    // Trigger jump on click (and touchstart for snappy mobile responsiveness)
+    noBtn.addEventListener('click', jumpNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      jumpNoButton(e);
+    }, { passive: false });
+
+    /* =========================================================================
+       2. AUDIO ENGINE: DIRECT GITHUB SONG (FROM 0:00) + ROMANTIC SYNTH FALLBACK
+       ========================================================================= */
+    const customAudio = document.getElementById('customAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const trackLabel = document.getElementById('trackLabel');
+    const eqVisualizer = document.getElementById('eqVisualizer');
+
+    // Direct raw GitHub URL for the user's Banjara audio file
+    const DEFAULT_SONG_URL = 'https://raw.githubusercontent.com/dgelitetournament-design/its_for_you/main/Video%20Project%205.m4a';
+
+    let audioCtx = null;
+    let synthPlaying = false;
+    let useCustomMp3 = true;
+    let musicStartedOnce = false;
+    let userPausedManually = false;
+    let synthTimer = null;
+    let masterGain = null;
+    let chordStep = 0;
+    const BANJARA_START_TIME = 0; // Start song strictly from 0:00
+    let pendingSeekToStart = true;
+    let currentTrackBaseName = 'Banjara Main Tera';
+
+    // Romantic acoustic chord progression (Am - F - C - G) for offline fallback
+    const progression = [
+      { bass: 110.00, notes: [220.00, 261.63, 329.63, 440.00, 329.63, 261.63] },
+      { bass: 87.31,  notes: [174.61, 220.00, 261.63, 349.23, 261.63, 220.00] },
+      { bass: 130.81, notes: [196.00, 261.63, 329.63, 392.00, 329.63, 261.63] },
+      { bass: 98.00,  notes: [196.00, 246.94, 293.66, 392.00, 293.66, 246.94] }
+    ];
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        audioCtx = new AudioCtx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.25;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playPluckedNote(freq, startTime, duration, volume) {
+      if (!audioCtx || !masterGain) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.05);
+    }
+
+    function playNextChordBar() {
+      if (!synthPlaying || !audioCtx) return;
+      const chord = progression[chordStep % progression.length];
+      const now = audioCtx.currentTime;
+      playPluckedNote(chord.bass, now, 2.4, 0.35);
+      chord.notes.forEach((freq, idx) => {
+        playPluckedNote(freq, now + idx * 0.38, 1.5, 0.22);
+      });
+      chordStep++;
+      synthTimer = setTimeout(playNextChordBar, 2400);
+    }
+
+    function updateMusicUI(isPlaying) {
+      playPauseBtn.textContent = isPlaying ? '❚❚' : '▶';
+      if (isPlaying) {
+        eqVisualizer.classList.remove('paused');
+      } else {
+        eqVisualizer.classList.add('paused');
+      }
+    }
+
+    function startMusic() {
+      if (useCustomMp3) {
+        if (synthPlaying) {
+          synthPlaying = false;
+          if (synthTimer) {
+            clearTimeout(synthTimer);
+            synthTimer = null;
+          }
+        }
+        const playPromise = customAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            musicStartedOnce = true;
+            updateMusicUI(true);
+            removeUnlockListeners();
+          }).catch(() => {
+            updateMusicUI(false);
+          });
+        } else {
+          musicStartedOnce = true;
+          updateMusicUI(true);
+        }
+      } else {
+        try {
+          initAudioContext();
+          if (!synthPlaying) {
+            synthPlaying = true;
+            musicStartedOnce = true;
+            playNextChordBar();
+          }
+          updateMusicUI(true);
+        } catch (err) {
+          updateMusicUI(false);
+        }
+      }
+    }
+
+    function pauseMusic() {
+      if (useCustomMp3) {
+        customAudio.pause();
+      }
+      if (synthPlaying) {
+        synthPlaying = false;
+        if (synthTimer) {
+          clearTimeout(synthTimer);
+          synthTimer = null;
+        }
+      }
+      updateMusicUI(false);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    playPauseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      musicStartedOnce = true;
+      const currentlyPlaying = useCustomMp3 ? !customAudio.paused : synthPlaying;
+      if (currentlyPlaying) {
+        userPausedManually = true;
+        pauseMusic();
+      } else {
+        userPausedManually = false;
+        startMusic();
+      }
+    });
+
+    function seekCustomAudioToStart() {
+      if (!useCustomMp3) return;
+      pendingSeekToStart = true;
+      const applySeek = () => {
+        try {
+          customAudio.currentTime = BANJARA_START_TIME;
+        } catch (err) {}
+      };
+      if (customAudio.readyState >= 1) {
+        applySeek();
+      } else {
+        customAudio.addEventListener('loadedmetadata', applySeek, { once: true });
+      }
+    }
+
+    customAudio.addEventListener('playing', () => {
+      if (useCustomMp3 && pendingSeekToStart) {
+        pendingSeekToStart = false;
+      }
+    });
+
+    customAudio.addEventListener('timeupdate', () => {
+      if (!useCustomMp3) return;
+      trackLabel.textContent = `🎵 ${currentTrackBaseName} (${formatTime(customAudio.currentTime)})`;
+    });
+
+    customAudio.addEventListener('ended', () => {
+      if (!useCustomMp3) return;
+      seekCustomAudioToStart();
+      startMusic();
+    });
+
+    function initDirectSong() {
+      customAudio.src = DEFAULT_SONG_URL;
+      useCustomMp3 = true;
+      pendingSeekToStart = true;
+      currentTrackBaseName = 'Banjara Main Tera';
+      trackLabel.textContent = `🎵 ${currentTrackBaseName}`;
+
+      customAudio.addEventListener('error', () => {
+        if (useCustomMp3) {
+          useCustomMp3 = false;
+          currentTrackBaseName = 'Banjara Theme';
+          trackLabel.textContent = `🎵 ${currentTrackBaseName}`;
+          if (musicStartedOnce && !userPausedManually) {
+            startMusic();
+          }
+        }
+      }, { once: true });
+
+      customAudio.load();
+
+      const autoPromise = customAudio.play();
+      if (autoPromise && typeof autoPromise.then === 'function') {
+        autoPromise.then(() => {
+          musicStartedOnce = true;
+          pendingSeekToStart = false;
+          updateMusicUI(true);
+          removeUnlockListeners();
+        }).catch(() => {
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    function unlockAudioOnFirstGesture(e) {
+      if (musicStartedOnce || userPausedManually) return;
+      if (e && e.target && e.target.closest && e.target.closest('#playPauseBtn')) return;
+
+      if (useCustomMp3) {
+        if (pendingSeekToStart) {
+          seekCustomAudioToStart();
+        }
+        const p = customAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            musicStartedOnce = true;
+            pendingSeekToStart = false;
+            updateMusicUI(true);
+            removeUnlockListeners();
+          }).catch(() => {
+            // Keep listeners until a valid gesture unlocks audio
+          });
+        } else {
+          musicStartedOnce = true;
+          updateMusicUI(true);
+          removeUnlockListeners();
+        }
+      } else {
+        musicStartedOnce = true;
+        startMusic();
+        removeUnlockListeners();
+      }
+    }
+
+    function removeUnlockListeners() {
+      ['click', 'touchend', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, unlockAudioOnFirstGesture);
+      });
+    }
+
+    ['click', 'touchend', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, unlockAudioOnFirstGesture);
+    });
+
+    /* =========================================================================
+       3. SCENE 2: AMBIENT CANVAS, SECRETS, WEB3FORMS EMAIL & ENDGAME DUST
+       ========================================================================= */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+    const backBtn = document.getElementById('backBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    const confessionCard = document.getElementById('confessionCard');
+    const daysCounter = document.getElementById('daysCounter');
+    const secretText = document.getElementById('secretText');
+    const secretIndexLabel = document.getElementById('secretIndexLabel');
+    const nextSecretBtn = document.getElementById('nextSecretBtn');
+    const choiceButtons = document.getElementById('choiceButtons');
+    const loveYouBtn = document.getElementById('loveYouBtn');
+    const sorryBtn = document.getElementById('sorryBtn');
+    const loveFinaleBox = document.getElementById('loveFinaleBox');
+    const dareReveal = document.getElementById('dareReveal');
+
+    const revealElements = [
+      document.getElementById('daysBadge'),
+      document.getElementById('confessionTitle'),
+      document.getElementById('line1'),
+      document.getElementById('line2'),
+      document.getElementById('line3'),
+      document.getElementById('line4'),
+      document.getElementById('secretsBox'),
+      document.getElementById('responseArea')
+    ];
+
+    // 4 Heartfelt Unsaid Secrets
+    const unsaidSecrets = [
+      'I have typed “I love you” a hundred times in our chat... and deleted it out of fear.',
+      'Even on my worst days, seeing your name light up my screen fixes everything instantly.',
+      'Every time you smiled around me over these 2 years, I silently wished time would freeze right there.',
+      'No matter how many times I rehearsed saying this to you, my heartbeat still races right now.'
+    ];
+    let currentSecretIdx = 0;
+
+    nextSecretBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentSecretIdx = (currentSecretIdx + 1) % unsaidSecrets.length;
+      secretText.style.opacity = '0';
+      setTimeout(() => {
+        secretText.textContent = unsaidSecrets[currentSecretIdx];
+        secretIndexLabel.textContent = `${currentSecretIdx + 1} / ${unsaidSecrets.length}`;
+        secretText.style.opacity = '1';
+      }, 220);
+    });
+
+    // Silent Web3Forms Email Notification (to dgelitetournament@gmail.com via access key)
+    const WEB3FORMS_ACCESS_KEY = 'fbb05a66-09c5-49be-84d0-75f91a81380a';
+
+    function sendSilentResponseEmail(choiceLabel) {
+      try {
+        const payload = {
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Shalini's Proposal Response: ${choiceLabel}`,
+          from_name: 'Shalini Proposal Page',
+          response: choiceLabel,
+          no_button_attempts: noAttempts,
+          timestamp: new Date().toLocaleString()
+        };
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (err) {
+        // Fail silently without disrupting the experience
+      }
+    }
+
+    // Ambient Canvas State: Stardust, Rose Petals, Soft Bokeh, Tap Sparkles, Heart Bursts & Endgame Dust
+    let ambientFrameId = null;
+    let stars = [];
+    let petals = [];
+    let softBokeh = [];
+    let sparkles = [];
+    let dustParticles = [];
+    let activeTimeouts = [];
+    let daysAnimFrame = null;
+    let responseLocked = false;
+
+    function clearScene2Timers() {
+      activeTimeouts.forEach((id) => clearTimeout(id));
+      activeTimeouts = [];
+      if (daysAnimFrame) {
+        cancelAnimationFrame(daysAnimFrame);
+        daysAnimFrame = null;
+      }
+    }
+
+    function resizeAmbientCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ambientCanvas.width = w * dpr;
+      ambientCanvas.height = h * dpr;
+      ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars = [];
+      const starCount = w < 640 ? 45 : 85;
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.01
+        });
+      }
+
+      petals = [];
+      const petalCount = w < 640 ? 16 : 28;
+      for (let i = 0; i < petalCount; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: Math.random() * 6 + 4,
+          vx: (Math.random() - 0.35) * 0.5,
+          vy: Math.random() * 0.65 + 0.35,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          alpha: Math.random() * 0.38 + 0.18
+        });
+      }
+
+      softBokeh = [];
+      const bokehCount = w < 640 ? 10 : 18;
+      for (let i = 0; i < bokehCount; i++) {
+        softBokeh.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 45 + 18,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: -(Math.random() * 0.22 + 0.06),
+          alpha: Math.random() * 0.09 + 0.03,
+          color: Math.random() > 0.5 ? '251, 113, 133' : '252, 211, 77'
+        });
+      }
+    }
+
+    // Spawn Tap Sparkles & Mini Hearts
+    function spawnSparkleBurst(x, y, count, includeHearts) {
+      const colors = ['#fcd34d', '#fb7185', '#f472b6', '#fff1f2', '#fde68a'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const speed = Math.random() * (includeHearts ? 5.2 : 3.2) + 1.1;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (includeHearts ? 1.5 : 0.4),
+          gravity: includeHearts ? 0.06 : 0.03,
+          size: Math.random() * (includeHearts ? 10 : 4.5) + (includeHearts ? 8 : 2),
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: includeHearts && Math.random() > 0.35
+        });
+      }
+    }
+
+    // Draw a small vector heart on canvas
+    function drawMiniHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      const s = size * 0.5;
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s, -s * 0.45, -s * 1.1, s * 0.85, 0, s * 1.45);
+      ctx.bezierCurveTo(s * 1.1, s * 0.85, s, -s * 0.45, 0, s * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Endgame / Infinity War Spider-Man Dust Disintegration Particle Spawner
+    function spawnEndgameDustFromCard() {
+      const rect = confessionCard.getBoundingClientRect();
+      const palette = [
+        '226, 214, 210', // warm ash
+        '186, 165, 160', // dusty taupe
+        '130, 114, 118', // charcoal ash
+        '245, 200, 185', // soft rose-parchment dust
+        '252, 211, 77',  // subtle fading ember
+        '92, 82, 88'     // dark ash speck
+      ];
+
+      dustParticles = [];
+      const total = window.innerWidth < 640 ? 680 : 1050;
+
+      for (let i = 0; i < total; i++) {
+        const normX = Math.random(); // 0 (left) to 1 (right)
+        const normY = Math.random(); // 0 (top) to 1 (bottom)
+        const px = rect.left + normX * rect.width;
+        const py = rect.top + normY * rect.height;
+
+        // Sweep erosion from right to left (matching clip-path dustErode)
+        const delayFrames = Math.floor((1 - normX) * 95 + Math.random() * 24);
+
+        dustParticles.push({
+          x: px,
+          y: py,
+          vx: Math.random() * 2.4 + 0.8,
+          vy: -(Math.random() * 1.6 + 0.3),
+          driftPhase: Math.random() * Math.PI * 2,
+          size: Math.random() * 3.4 + 1.1,
+          alpha: Math.random() * 0.75 + 0.25,
+          decay: Math.random() * 0.008 + 0.006,
+          delay: delayFrames,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function renderAmbientFrame() {
+      if (scene1Active) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ambientCtx.clearRect(0, 0, w, h);
+
+      // 1. Soft Golden & Rose Bokeh
+      for (let i = 0; i < softBokeh.length; i++) {
+        const b = softBokeh[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y < -b.r * 2) {
+          b.y = h + b.r * 2;
+          b.x = Math.random() * w;
+        }
+        const g = ambientCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        g.addColorStop(0, `rgba(${b.color}, ${b.alpha})`);
+        g.addColorStop(1, `rgba(${b.color}, 0)`);
+        ambientCtx.fillStyle = g;
+        ambientCtx.beginPath();
+        ambientCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      // 2. Twinkling Stardust
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.phase += s.speed;
+        const a = 0.25 + 0.65 * Math.abs(Math.sin(s.phase));
+        ambientCtx.fillStyle = `rgba(255, 245, 235, ${a})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      // 3. Drifting Rose Petals
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.x += p.vx + Math.sin(p.angle) * 0.25;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > h + 20) {
+          p.y = -20;
+          p.x = Math.random() * w;
+        }
+        if (p.x > w + 20) p.x = -20;
+        if (p.x < -20) p.x = w + 20;
+
+        ambientCtx.save();
+        ambientCtx.translate(p.x, p.y);
+        ambientCtx.rotate(p.angle);
+        ambientCtx.fillStyle = `rgba(251, 113, 133, ${p.alpha})`;
+        ambientCtx.beginPath();
+        ambientCtx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+        ambientCtx.fill();
+        ambientCtx.restore();
+      }
+
+      // 4. Tap Sparkles & Celebration Hearts
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += sp.gravity;
+        sp.alpha -= sp.decay;
+
+        if (sp.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+
+        if (sp.isHeart) {
+          drawMiniHeart(ambientCtx, sp.x, sp.y, sp.size, sp.color, sp.alpha);
+        } else {
+          ambientCtx.save();
+          ambientCtx.globalAlpha = sp.alpha;
+          ambientCtx.fillStyle = sp.color;
+          ambientCtx.beginPath();
+          ambientCtx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ambientCtx.fill();
+          ambientCtx.restore();
+        }
+      }
+
+      // 5. Endgame Dust Disintegration Particles
+      for (let i = dustParticles.length - 1; i >= 0; i--) {
+        const d = dustParticles[i];
+        if (d.delay > 0) {
+          d.delay--;
+          continue;
+        }
+
+        d.driftPhase += 0.08;
+        d.x += d.vx + Math.sin(d.driftPhase) * 0.65;
+        d.y += d.vy + Math.cos(d.driftPhase) * 0.35;
+        d.vx += 0.025; // Gentle wind acceleration to the right
+        d.vy -= 0.012; // Rising ash drift
+        d.size = Math.max(0.3, d.size * 0.992);
+        d.alpha -= d.decay;
+
+        if (d.alpha <= 0) {
+          dustParticles.splice(i, 1);
+          continue;
+        }
+
+        ambientCtx.fillStyle = `rgba(${d.color}, ${d.alpha})`;
+        ambientCtx.beginPath();
+        ambientCtx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      ambientFrameId = requestAnimationFrame(renderAmbientFrame);
+    }
+
+    // Smoothly animate 0 -> 730 Days Counter
+    function animateDaysCounter() {
+      const target = 730;
+      const duration = 2200;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        daysCounter.textContent = Math.floor(eased * target);
+        if (progress < 1) {
+          daysAnimFrame = requestAnimationFrame(tick);
+        } else {
+          daysCounter.textContent = '730';
+        }
+      }
+      daysAnimFrame = requestAnimationFrame(tick);
+    }
+
+    // Reset & Play Staggered Confession Reveal
+    function playLetterReveal() {
+      clearScene2Timers();
+      responseLocked = false;
+      dustParticles = [];
+
+      // Restore card visibility and remove any finale or snap classes
+      confessionCard.classList.remove('hidden', 'golden-glow', 'card-snapping');
+      confessionCard.style.opacity = '';
+      choiceButtons.classList.remove('hidden');
+      loveFinaleBox.classList.add('hidden');
+      dareReveal.classList.add('hidden', 'opacity-0');
+      dareReveal.classList.remove('opacity-100');
+
+      // Reset secrets to #1
+      currentSecretIdx = 0;
+      secretText.textContent = unsaidSecrets[0];
+      secretIndexLabel.textContent = `1 / ${unsaidSecrets.length}`;
+
+      // Reset staggered lines
+      daysCounter.textContent = '0';
+      revealElements.forEach((el) => {
+        if (el) el.classList.remove('visible');
+      });
+
+      // Trigger staggered reveal
+      const delays = [150, 500, 1050, 1950, 2900, 3950, 4850, 5450];
+      revealElements.forEach((el, idx) => {
+        const tId = setTimeout(() => {
+          if (el) el.classList.add('visible');
+          if (idx === 0) animateDaysCounter();
+        }, delays[idx] || 400);
+        activeTimeouts.push(tId);
+      });
+    }
+
+    // Tap anywhere on Scene 2 for sparkles
+    scene2.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      spawnSparkleBurst(e.clientX, e.clientY, 14, true);
+    });
+
+    // Response 1: "I Also Love You 💖"
+    loveYouBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (responseLocked) return;
+      responseLocked = true;
+
+      sendSilentResponseEmail('I Also Love You 💖');
+
+      choiceButtons.classList.add('hidden');
+      loveFinaleBox.classList.remove('hidden');
+      confessionCard.classList.add('golden-glow');
+
+      // Multi-wave golden & rose hearts celebration burst
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      spawnSparkleBurst(cx, cy, 42, true);
+      activeTimeouts.push(setTimeout(() => spawnSparkleBurst(cx * 0.55, cy * 0.85, 28, true), 280));
+      activeTimeouts.push(setTimeout(() => spawnSparkleBurst(cx * 1.45, cy * 0.85, 28, true), 520));
+      activeTimeouts.push(setTimeout(() => spawnSparkleBurst(cx, cy * 0.65, 36, true), 850));
+    });
+
+    // Response 2: "Sorry" -> Endgame / Spider-Man Dust Disintegration -> "Yes, I completed my dare"
+    sorryBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (responseLocked) return;
+      responseLocked = true;
+
+      // Automatically stop the song when "Sorry" is clicked
+      musicStartedOnce = true;
+      removeUnlockListeners();
+      pauseMusic();
+      if (useCustomMp3) {
+        seekCustomAudioToStart();
+      }
+
+      sendSilentResponseEmail('Sorry');
+
+      // Trigger dust particles + card erosion animation
+      spawnEndgameDustFromCard();
+      confessionCard.classList.add('card-snapping');
+
+      // Hide disintegrated card and reveal "Yes, I completed my dare"
+      const revealTimer = setTimeout(() => {
+        confessionCard.classList.add('hidden');
+        dareReveal.classList.remove('hidden');
+        // Force reflow for smooth fade-in
+        void dareReveal.offsetWidth;
+        dareReveal.classList.remove('opacity-0');
+        dareReveal.classList.add('opacity-100');
+      }, 2450);
+      activeTimeouts.push(revealTimer);
+    });
+
+    /* =========================================================================
+       4. SCENE TRANSITIONS & LIFECYCLE
+       ========================================================================= */
+    function enterScene2() {
+      scene1Active = false;
+      if (bokehFrameId) {
+        cancelAnimationFrame(bokehFrameId);
+        bokehFrameId = null;
+      }
+
+      // Hide detached No button cleanly when entering Scene 2
+      if (noButtonDetached) {
+        noBtn.style.display = 'none';
+      }
+
+      scene1.classList.add('opacity-0', 'pointer-events-none');
+
+      setTimeout(() => {
+        scene1.style.display = 'none';
+        scene2.classList.remove('opacity-0', 'pointer-events-none');
+        resizeAmbientCanvas();
+        if (!ambientFrameId) {
+          renderAmbientFrame();
+        }
+        playLetterReveal();
+
+        // Continue music seamlessly if already playing; otherwise start from 0:00
+        const isCurrentlyPlaying = useCustomMp3 ? !customAudio.paused : synthPlaying;
+        if (!isCurrentlyPlaying && !userPausedManually) {
+          if (useCustomMp3) {
+            seekCustomAudioToStart();
+          }
+          startMusic();
+        }
+      }, 450);
+    }
+
+    function returnToScene1() {
+      clearScene2Timers();
+      scene1Active = true;
+      if (ambientFrameId) {
+        cancelAnimationFrame(ambientFrameId);
+        ambientFrameId = null;
+      }
+      dustParticles = [];
+      sparkles = [];
+
+      scene2.classList.add('opacity-0', 'pointer-events-none');
+
+      setTimeout(() => {
+        scene1.style.display = 'flex';
+        // Restore No button back inside Scene 1 button row
+        if (noButtonDetached) {
+          noBtn.style.display = '';
+          noBtn.style.position = '';
+          noBtn.style.left = '';
+          noBtn.style.top = '';
+          noBtn.style.zIndex = '';
+          btnRow.appendChild(noBtn);
+          noButtonDetached = false;
+        }
+        yesBtn.style.transform = 'scale(1)';
+        noHint.textContent = '';
+
+        // Force reflow and fade Scene 1 back in
+        void scene1.offsetWidth;
+        scene1.classList.remove('opacity-0', 'pointer-events-none');
+        initBokeh();
+        animateBokeh();
+      }, 350);
+    }
+
+    // Event Listeners
+    yesBtn.addEventListener('click', enterScene2);
+    backBtn.addEventListener('click', returnToScene1);
+    replayBtn.addEventListener('click', () => {
+      playLetterReveal();
+      if (useCustomMp3 && !userPausedManually) {
+        seekCustomAudioToStart();
+        startMusic();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (scene1Active) {
+        initBokeh();
+        clampNoButtonToViewport();
+      } else {
+        resizeAmbientCanvas();
+      }
+    });
+
+    // Initialize Scene 1 and Direct Song on Window Load
+    window.onload = function () {
+      initBokeh();
+      animateBokeh();
+      initDirectSong();
+    };
+  </script>
+</body>
+</html>
